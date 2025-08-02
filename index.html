@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Complete Commands List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2a7d2e;
+        }
+        #search {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #2a7d2e;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #e0e0e0;
+        }
+        .details {
+            display: none;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-left: 4px solid #2a7d2e;
+        }
+        .toggle-btn {
+            cursor: pointer;
+            color: #2a7d2e;
+            text-decoration: underline;
+        }
+        .toggle-btn:hover {
+            color: #1a5d1e;
+        }
+        @media (max-width: 600px) {
+            th, td {
+                font-size: 14px;
+                padding: 8px;
+            }
+            .details {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Minecraft Complete Commands List</h1>
+    <input type="text" id="search" placeholder="Search commands..." onkeyup="searchTable()">
+    <table id="commandsTable">
+        <thead>
+            <tr>
+                <th>Command</th>
+                <th>Syntax</th>
+                <th>Category</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>advancement</td>
+                <td>/advancement (grant|revoke) &lt;targets&gt; (everything|only &lt;advancement&gt; [criterion]|from|through|until &lt;advancement&gt;)</td>
+                <td>Gameplay</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Manages advancements for players.</p>
+                        <p><strong>Use Case:</strong> Grant or revoke advancements for progress tracking.</p>
+                        <p><strong>Example:</strong> <code>/advancement grant @p only minecraft:story/mine_stone</code> grants the "Stone Age" advancement.</p>
+                        <p><strong>Notes:</strong> Java Edition only. Requires advancement ID.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>attribute</td>
+                <td>/attribute &lt;target&gt; &lt;attribute&gt; (base|modifier) (get|set|add|remove) [value]</td>
+                <td>Entity</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Modifies entity attributes like health or speed.</p>
+                        <p><strong>Use Case:</strong> Customize mob or player stats.</p>
+                        <p><strong>Example:</strong> <code>/attribute @p minecraft:generic.max_health base set 40</code> sets max health to 20 hearts.</p>
+                        <p><strong>Notes:</strong> Java Edition only. Complex syntax with UUID for modifiers.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>ban</td>
+                <td>/ban &lt;targets&gt; [reason]</td>
+                <td>Multiplayer</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Bans players from a server.</p>
+                        <p><strong>Use Case:</strong> Remove disruptive players.</p>
+                        <p><strong>Example:</strong> <code>/ban Steve griefing</code> bans Steve with reason "griefing".</p>
+                        <p><strong>Notes:</strong> Adds to banlist; use <code>/pardon</code> to unban.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>clear</td>
+                <td>/clear [targets] [item] [maxCount]</td>
+                <td>Inventory</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Clears items from a player’s inventory.</p>
+                        <p><strong>Use Case:</strong> Remove specific items or reset inventory.</p>
+                        <p><strong>Example:</strong> <code>/clear @p minecraft:stone</code> removes all stone from the nearest player.</p>
+                        <p><strong>Notes:</strong> Use without parameters to clear entire inventory.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>clone</td>
+                <td>/clone &lt;x1 y1 z1&gt; &lt;x2 y2 z2&gt; &lt;x y z&gt; [maskMode] [cloneMode]</td>
+                <td>World</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Copies blocks from one area to another.</p>
+                        <p><strong>Use Case:</strong> Duplicate structures or terrain.</p>
+                        <p><strong>Example:</strong> <code>/clone ~ ~ ~ ~5 ~5 ~5 ~10 ~ ~10</code> copies a 5x5x5 area to a new location.</p>
+                        <p><strong>Notes:</strong> Modes: replace, masked, filtered.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>difficulty</td>
+                <td>/difficulty &lt;peaceful|easy|normal|hard&gt;</td>
+                <td>Gameplay</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Sets the game difficulty.</p>
+                        <p><strong>Use Case:</strong> Adjust mob strength and hunger mechanics.</p>
+                        <p><strong>Example:</strong> <code>/difficulty peaceful</code> sets peaceful mode.</p>
+                        <p><strong>Notes:</strong> Affects all players in the world.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>effect</td>
+                <td>/effect give &lt;targets&gt; &lt;effect&gt; [seconds] [amplifier] [hideParticles]</td>
+                <td>Status</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Applies status effects to entities.</p>
+                        <p><strong>Use Case:</strong> Grant effects like speed or poison.</p>
+                        <p><strong>Example:</strong> <code>/effect give @p minecraft:speed 30 1</code> gives 30 seconds of Speed (level 1).</p>
+                        <p><strong>Notes:</strong> Use <code>/effect clear</code> to remove effects.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>enchant</td>
+                <td>/enchant &lt;targets&gt; &lt;enchantment&gt; [level]</td>
+                <td>Inventory</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Enchants an item held by a player.</p>
+                        <p><strong>Use Case:</strong> Add enchantments like Sharpness or Protection.</p>
+                        <p><strong>Example:</strong> <code>/enchant @p minecraft:sharpness 5</code> adds Sharpness V to the held item.</p>
+                        <p><strong>Notes:</strong> Item must be compatible with the enchantment.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>execute</td>
+                <td>/execute [subcommands]</td>
+                <td>Advanced</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Modifies how and where commands are executed.</p>
+                        <p><strong>Use Case:</strong> Run commands conditionally or at specific locations.</p>
+                        <p><strong>Example:</strong> <code>/execute as @e[type=cow] at @s run say Moo</code> makes all cows say "Moo".</p>
+                        <p><strong>Notes:</strong> Complex subcommands like as, at, if, unless.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>fill</td>
+                <td>/fill &lt;x1 y1 z1&gt; &lt;x2 y2 z2&gt; &lt;block&gt; [blockState]</td>
+                <td>World</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Fills an area with a specified block.</p>
+                        <p><strong>Use Case:</strong> Build large structures or clear areas.</p>
+                        <p><strong>Example:</strong> <code>/fill ~ ~ ~ ~5 ~5 ~5 minecraft:stone</code> fills a 5x5x5 area with stone.</p>
+                        <p><strong>Notes:</strong> Modes: replace, outline, hollow, destroy.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>gamemode</td>
+                <td>/gamemode &lt;mode&gt; [player]</td>
+                <td>Gameplay</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Changes a player’s game mode.</p>
+                        <p><strong>Use Case:</strong> Switch between survival, creative, etc.</p>
+                        <p><strong>Example:</strong> <code>/gamemode creative @p</code> sets creative mode.</p>
+                        <p><strong>Notes:</strong> Modes: survival (0), creative (1), adventure (2), spectator (3).</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>give</td>
+                <td>/give &lt;player&gt; &lt;item&gt; [amount]</td>
+                <td>Inventory</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Gives items to a player.</p>
+                        <p><strong>Use Case:</strong> Distribute items like tools or blocks.</p>
+                        <p><strong>Example:</strong> <code>/give @p minecraft:diamond 64</code> gives 64 diamonds.</p>
+                        <p><strong>Notes:</strong> Supports NBT data for custom items.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>kill</td>
+                <td>/kick &lt;targets&gt; [reason]</td>
+                <td>Multiplayer</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Disconnects players from a server.</p>
+                        <p><strong>Use Case:</strong> Temporarily remove players without banning.</p>
+                        <p><strong>Example:</strong> <code>/kick Steve idle</code> kicks Steve for idling.</p>
+                        <p><strong>Notes:</strong> Players can reconnect unless banned.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>kill</td>
+                <td>/kill [targets]</td>
+                <td>Entity</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Kills entities or players.</p>
+                        <p><strong>Use Case:</strong> Remove mobs or reset players.</p>
+                        <p><strong>Example:</strong> <code>/kill @e[type=zombie]</code> kills all zombies.</p>
+                        <p><strong>Notes:</strong> Use cautiously; affects all entities if no target specified.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>locate</td>
+                <td>/locate &lt;structure|biome|poi&gt; &lt;type&gt;</td>
+                <td>World</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Finds coordinates of structures, biomes, or points of interest.</p>
+                        <p><strong>Use Case:</strong> Locate villages, temples, or biomes.</p>
+                        <p><strong>Example:</strong> <code>/locate structure minecraft:village</code> finds the nearest village.</p>
+                        <p><strong>Notes:</strong> Returns coordinates and can be teleported to with <code>/tp</code>.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>scoreboard</td>
+                <td>/scoreboard &lt;objectives|players|teams&gt; [subcommands]</td>
+                <td>Advanced</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Manages scoreboards for tracking stats.</p>
+                        <p><strong>Use Case:</strong> Track kills, deaths, or custom objectives.</p>
+                        <p><strong>Example:</strong> <code>/scoreboard objectives add Kills totalKillCount</code> creates a kill counter.</p>
+                        <p><strong>Notes:</strong> Complex; supports objectives, display slots, and teams.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>setblock</td>
+                <td>/setblock &lt;x y z&gt; &lt;block&gt;</td>
+                <td>World</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Places a block at specific coordinates.</p>
+                        <p><strong>Use Case:</strong> Modify single blocks in the world.</p>
+                        <p><strong>Example:</strong> <code>/setblock ~ ~ ~ minecraft:chest</code> places a chest.</p>
+                        <p><strong>Notes:</strong> Supports block states (e.g., facing direction).</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>summon</td>
+                <td>/summon &lt;entity&gt; [x y z] [nbt]</td>
+                <td>Entity</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Spawns an entity at specified coordinates.</p>
+                        <p><strong>Use Case:</strong> Create mobs, items, or objects.</p>
+                        <p><strong>Example:</strong> <code>/summon minecraft:creeper ~ ~ ~</code> spawns a creeper.</p>
+                        <p><strong>Notes:</strong> NBT data allows customization (e.g., custom names).</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>time</td>
+                <td>/time set &lt;value&gt;</td>
+                <td>World</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Sets the world’s time.</p>
+                        <p><strong>Use Case:</strong> Change to day, night, or specific time.</p>
+                        <p><strong>Example:</strong> <code>/time set day</code> sets daytime (1000 ticks).</p>
+                        <p><strong>Notes:</strong> Values: day (1000), night (13000), or numeric ticks.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>weather</td>
+                <td>/weather &lt;clear|rain|thunder&gt; [duration]</td>
+                <td>World</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Changes the weather.</p>
+                        <p><strong>Use Case:</strong> Set clear skies or storms.</p>
+                        <p><strong>Example:</strong> <code>/weather clear 600</code> sets clear weather for 600 seconds.</p>
+                        <p><strong>Notes:</strong> Thunder includes rain and lightning.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>xp</td>
+                <td>/xp (add|set) &lt;targets&gt; &lt;amount&gt; [levels|points]</td>
+                <td>Gameplay</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Adds or sets experience points/levels.</p>
+                        <p><strong>Use Case:</strong> Grant XP for enchanting or leveling.</p>
+                        <p><strong>Example:</strong> <code>/xp add @p 100 points</code> adds 100 XP points.</p>
+                        <p><strong>Notes:</strong> Use <code>levels</code> for level-based XP.</p>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function searchTable() {
+            const input = document.getElementById("search").value.toLowerCase();
+            const table = document.getElementById("commandsTable");
+            const rows = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName("td");
+                let match = false;
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].textContent.toLowerCase().includes(input)) {
+                        match = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = match ? "" : "none";
+            }
+        }
+
+        function toggleDetails(element) {
+            const details = element.nextElementSibling;
+            if (details.style.display === "block") {
+                details.style.display = "none";
+                element.textContent = "Show Details";
+            } else {
+                details.style.display = "block";
+                element.textContent = "Hide Details";
+            }
+        }
+    </script>
+</body>
+</html>
