@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minecraft Complete Commands List</title>
+    <title>All Minecraft Commands with Summonable Mobs</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -52,6 +52,19 @@
             background-color: #f0f0f0;
             border-left: 4px solid #2a7d2e;
         }
+        .mob-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .mob-table th, .mob-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        .mob-table th {
+            background-color: #4CAF50;
+            color: #fff;
+        }
         .toggle-btn {
             cursor: pointer;
             color: #2a7d2e;
@@ -65,15 +78,15 @@
                 font-size: 14px;
                 padding: 8px;
             }
-            .details {
+            .details, .mob-table {
                 font-size: 14px;
             }
         }
     </style>
 </head>
 <body>
-    <h1>Minecraft Complete Commands List</h1>
-    <input type="text" id="search" placeholder="Search commands..." onkeyup="searchTable()">
+    <h1>All Minecraft Commands with Summonable Mobs (Java Edition 1.21+)</h1>
+    <input type="text" id="search" placeholder="Search commands or mobs..." onkeyup="searchTable()">
     <table id="commandsTable">
         <thead>
             <tr>
@@ -90,9 +103,9 @@
                 <td>Gameplay</td>
                 <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
                     <div class="details">
-                        <p><strong>Description:</strong> Manages advancements for players.</p>
-                        <p><strong>Use Case:</strong> Grant or revoke advancements for progress tracking.</p>
-                        <p><strong>Example:</strong> <code>/advancement grant @p only minecraft:story/mine_stone</code> grants the "Stone Age" advancement.</p>
+                        <p><strong>Description:</strong> Grants or revokes advancements for players.</p>
+                        <p><strong>Use Case:</strong> Manage player progress in adventure maps.</p>
+                        <p><strong>Example:</strong> <code>/advancement grant @p only minecraft:story/mine_stone</code></p>
                         <p><strong>Notes:</strong> Java Edition only. Requires advancement ID.</p>
                     </div>
                 </td>
@@ -105,8 +118,8 @@
                     <div class="details">
                         <p><strong>Description:</strong> Modifies entity attributes like health or speed.</p>
                         <p><strong>Use Case:</strong> Customize mob or player stats.</p>
-                        <p><strong>Example:</strong> <code>/attribute @p minecraft:generic.max_health base set 40</code> sets max health to 20 hearts.</p>
-                        <p><strong>Notes:</strong> Java Edition only. Complex syntax with UUID for modifiers.</p>
+                        <p><strong>Example:</strong> <code>/attribute @p minecraft:generic.max_health base set 40</code></p>
+                        <p><strong>Notes:</strong> Java Edition only. Complex syntax for modifiers.</p>
                     </div>
                 </td>
             </tr>
@@ -118,8 +131,21 @@
                     <div class="details">
                         <p><strong>Description:</strong> Bans players from a server.</p>
                         <p><strong>Use Case:</strong> Remove disruptive players.</p>
-                        <p><strong>Example:</strong> <code>/ban Steve griefing</code> bans Steve with reason "griefing".</p>
+                        <p><strong>Example:</strong> <code>/ban Steve griefing</code></p>
                         <p><strong>Notes:</strong> Adds to banlist; use <code>/pardon</code> to unban.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>bossbar</td>
+                <td>/bossbar (add|remove|set|get|list) &lt;id&gt; [parameters]</td>
+                <td>Gameplay</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Creates or manages boss bars for custom health or timers.</p>
+                        <p><strong>Use Case:</strong> Display event progress or boss health.</p>
+                        <p><strong>Example:</strong> <code>/bossbar add event {"text":"Event Timer"}</code></p>
+                        <p><strong>Notes:</strong> Java Edition only. Supports JSON text.</p>
                     </div>
                 </td>
             </tr>
@@ -131,8 +157,8 @@
                     <div class="details">
                         <p><strong>Description:</strong> Clears items from a player’s inventory.</p>
                         <p><strong>Use Case:</strong> Remove specific items or reset inventory.</p>
-                        <p><strong>Example:</strong> <code>/clear @p minecraft:stone</code> removes all stone from the nearest player.</p>
-                        <p><strong>Notes:</strong> Use without parameters to clear entire inventory.</p>
+                        <p><strong>Example:</strong> <code>/clear @p minecraft:stone</code></p>
+                        <p><strong>Notes:</strong> Use without parameters to clear all items.</p>
                     </div>
                 </td>
             </tr>
@@ -144,8 +170,21 @@
                     <div class="details">
                         <p><strong>Description:</strong> Copies blocks from one area to another.</p>
                         <p><strong>Use Case:</strong> Duplicate structures or terrain.</p>
-                        <p><strong>Example:</strong> <code>/clone ~ ~ ~ ~5 ~5 ~5 ~10 ~ ~10</code> copies a 5x5x5 area to a new location.</p>
+                        <p><strong>Example:</strong> <code>/clone ~ ~ ~ ~5 ~5 ~5 ~10 ~ ~10</code></p>
                         <p><strong>Notes:</strong> Modes: replace, masked, filtered.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>data</td>
+                <td>/data (get|merge|modify|remove) &lt;target&gt; [path]</td>
+                <td>Advanced</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Modifies NBT data of entities or blocks.</p>
+                        <p><strong>Use Case:</strong> Edit entity or block properties.</p>
+                        <p><strong>Example:</strong> <code>/data merge entity @e[type=cow,limit=1] {CustomName:"\"Bessie\""}</code></p>
+                        <p><strong>Notes:</strong> Java Edition only. Requires NBT path knowledge.</p>
                     </div>
                 </td>
             </tr>
@@ -157,7 +196,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Sets the game difficulty.</p>
                         <p><strong>Use Case:</strong> Adjust mob strength and hunger mechanics.</p>
-                        <p><strong>Example:</strong> <code>/difficulty peaceful</code> sets peaceful mode.</p>
+                        <p><strong>Example:</strong> <code>/difficulty peaceful</code></p>
                         <p><strong>Notes:</strong> Affects all players in the world.</p>
                     </div>
                 </td>
@@ -170,7 +209,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Applies status effects to entities.</p>
                         <p><strong>Use Case:</strong> Grant effects like speed or poison.</p>
-                        <p><strong>Example:</strong> <code>/effect give @p minecraft:speed 30 1</code> gives 30 seconds of Speed (level 1).</p>
+                        <p><strong>Example:</strong> <code>/effect give @p minecraft:speed 30 1</code></p>
                         <p><strong>Notes:</strong> Use <code>/effect clear</code> to remove effects.</p>
                     </div>
                 </td>
@@ -182,9 +221,9 @@
                 <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
                     <div class="details">
                         <p><strong>Description:</strong> Enchants an item held by a player.</p>
-                        <p><strong>Use Case:</strong> Add enchantments like Sharpness or Protection.</p>
-                        <p><strong>Example:</strong> <code>/enchant @p minecraft:sharpness 5</code> adds Sharpness V to the held item.</p>
-                        <p><strong>Notes:</strong> Item must be compatible with the enchantment.</p>
+                        <p><strong>Use Case:</strong> Add enchantments like Sharpness.</p>
+                        <p><strong>Example:</strong> <code>/enchant @p minecraft:sharpness 5</code></p>
+                        <p><strong>Notes:</strong> Item must be compatible with enchantment.</p>
                     </div>
                 </td>
             </tr>
@@ -196,7 +235,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Modifies how and where commands are executed.</p>
                         <p><strong>Use Case:</strong> Run commands conditionally or at specific locations.</p>
-                        <p><strong>Example:</strong> <code>/execute as @e[type=cow] at @s run say Moo</code> makes all cows say "Moo".</p>
+                        <p><strong>Example:</strong> <code>/execute as @e[type=cow] at @s run say Moo</code></p>
                         <p><strong>Notes:</strong> Complex subcommands like as, at, if, unless.</p>
                     </div>
                 </td>
@@ -208,9 +247,22 @@
                 <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
                     <div class="details">
                         <p><strong>Description:</strong> Fills an area with a specified block.</p>
-                        <p><strong>Use Case:</strong> Build large structures or clear areas.</p>
-                        <p><strong>Example:</strong> <code>/fill ~ ~ ~ ~5 ~5 ~5 minecraft:stone</code> fills a 5x5x5 area with stone.</p>
+                        <p><strong>Use Case:</strong> Build or clear large areas.</p>
+                        <p><strong>Example:</strong> <code>/fill ~ ~ ~ ~5 ~5 ~5 minecraft:stone</code></p>
                         <p><strong>Notes:</strong> Modes: replace, outline, hollow, destroy.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>function</td>
+                <td>/function &lt;function&gt;</td>
+                <td>Advanced</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Runs a function file from a datapack.</p>
+                        <p><strong>Use Case:</strong> Execute custom scripts or command sequences.</p>
+                        <p><strong>Example:</strong> <code>/function custom:example</code></p>
+                        <p><strong>Notes:</strong> Requires datapack with function files.</p>
                     </div>
                 </td>
             </tr>
@@ -222,7 +274,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Changes a player’s game mode.</p>
                         <p><strong>Use Case:</strong> Switch between survival, creative, etc.</p>
-                        <p><strong>Example:</strong> <code>/gamemode creative @p</code> sets creative mode.</p>
+                        <p><strong>Example:</strong> <code>/gamemode creative @p</code></p>
                         <p><strong>Notes:</strong> Modes: survival (0), creative (1), adventure (2), spectator (3).</p>
                     </div>
                 </td>
@@ -235,20 +287,20 @@
                     <div class="details">
                         <p><strong>Description:</strong> Gives items to a player.</p>
                         <p><strong>Use Case:</strong> Distribute items like tools or blocks.</p>
-                        <p><strong>Example:</strong> <code>/give @p minecraft:diamond 64</code> gives 64 diamonds.</p>
+                        <p><strong>Example:</strong> <code>/give @p minecraft:diamond 64</code></p>
                         <p><strong>Notes:</strong> Supports NBT data for custom items.</p>
                     </div>
                 </td>
             </tr>
             <tr>
-                <td>kill</td>
+                <td>kick</td>
                 <td>/kick &lt;targets&gt; [reason]</td>
                 <td>Multiplayer</td>
                 <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
                     <div class="details">
                         <p><strong>Description:</strong> Disconnects players from a server.</p>
-                        <p><strong>Use Case:</strong> Temporarily remove players without banning.</p>
-                        <p><strong>Example:</strong> <code>/kick Steve idle</code> kicks Steve for idling.</p>
+                        <p><strong>Use Case:</strong> Temporarily remove players.</p>
+                        <p><strong>Example:</strong> <code>/kick Steve idle</code></p>
                         <p><strong>Notes:</strong> Players can reconnect unless banned.</p>
                     </div>
                 </td>
@@ -261,7 +313,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Kills entities or players.</p>
                         <p><strong>Use Case:</strong> Remove mobs or reset players.</p>
-                        <p><strong>Example:</strong> <code>/kill @e[type=zombie]</code> kills all zombies.</p>
+                        <p><strong>Example:</strong> <code>/kill @e[type=zombie]</code></p>
                         <p><strong>Notes:</strong> Use cautiously; affects all entities if no target specified.</p>
                     </div>
                 </td>
@@ -274,8 +326,21 @@
                     <div class="details">
                         <p><strong>Description:</strong> Finds coordinates of structures, biomes, or points of interest.</p>
                         <p><strong>Use Case:</strong> Locate villages, temples, or biomes.</p>
-                        <p><strong>Example:</strong> <code>/locate structure minecraft:village</code> finds the nearest village.</p>
-                        <p><strong>Notes:</strong> Returns coordinates and can be teleported to with <code>/tp</code>.</p>
+                        <p><strong>Example:</strong> <code>/locate structure minecraft:village</code></p>
+                        <p><strong>Notes:</strong> Returns coordinates for teleportation.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>recipe</td>
+                <td>/recipe (give|take) &lt;targets&gt; &lt;recipe&gt;</td>
+                <td>Gameplay</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Grants or revokes crafting recipes.</p>
+                        <p><strong>Use Case:</strong> Control access to crafting recipes.</p>
+                        <p><strong>Example:</strong> <code>/recipe give @p minecraft:crafting_table</code></p>
+                        <p><strong>Notes:</strong> Java Edition only.</p>
                     </div>
                 </td>
             </tr>
@@ -287,8 +352,8 @@
                     <div class="details">
                         <p><strong>Description:</strong> Manages scoreboards for tracking stats.</p>
                         <p><strong>Use Case:</strong> Track kills, deaths, or custom objectives.</p>
-                        <p><strong>Example:</strong> <code>/scoreboard objectives add Kills totalKillCount</code> creates a kill counter.</p>
-                        <p><strong>Notes:</strong> Complex; supports objectives, display slots, and teams.</p>
+                        <p><strong>Example:</strong> <code>/scoreboard objectives add Kills totalKillCount</code></p>
+                        <p><strong>Notes:</strong> Supports objectives, display slots, and teams.</p>
                     </div>
                 </td>
             </tr>
@@ -300,7 +365,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Places a block at specific coordinates.</p>
                         <p><strong>Use Case:</strong> Modify single blocks in the world.</p>
-                        <p><strong>Example:</strong> <code>/setblock ~ ~ ~ minecraft:chest</code> places a chest.</p>
+                        <p><strong>Example:</strong> <code>/setblock ~ ~ ~ minecraft:chest</code></p>
                         <p><strong>Notes:</strong> Supports block states (e.g., facing direction).</p>
                     </div>
                 </td>
@@ -312,9 +377,155 @@
                 <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
                     <div class="details">
                         <p><strong>Description:</strong> Spawns an entity at specified coordinates.</p>
-                        <p><strong>Use Case:</strong> Create mobs, items, or objects.</p>
-                        <p><strong>Example:</strong> <code>/summon minecraft:creeper ~ ~ ~</code> spawns a creeper.</p>
-                        <p><strong>Notes:</strong> NBT data allows customization (e.g., custom names).</p>
+                        <p><strong>Use Case:</strong> Create mobs, items, or objects for gameplay or decoration.</p>
+                        <p><strong>Example:</strong> <code>/summon minecraft:creeper ~ ~ ~</code></p>
+                        <p><strong>Notes:</strong> Supports NBT data for customization (e.g., custom names, attributes).</p>
+                        <p><strong>Summonable Entities:</strong> Below is a complete list of summonable entities in Minecraft Java Edition (1.21+).</p>
+                        <table class="mob-table">
+                            <thead>
+                                <tr>
+                                    <th>Entity Name</th>
+                                    <th>Entity ID</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Example Command</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Allay</td><td>minecraft:allay</td><td>Passive</td><td>Flying mob that collects items.</td><td><code>/summon minecraft:allay ~ ~ ~</code></td></tr>
+                                <tr><td>Armadillo</td><td>minecraft:armadillo</td><td>Passive</td><td>Rolls into a ball when scared; drops scutes.</td><td><code>/summon minecraft:armadillo ~ ~ ~</code></td></tr>
+                                <tr><td>Armor Stand</td><td>minecraft:armor_stand</td><td>Object</td><td>Decorative entity for displaying armor.</td><td><code>/summon minecraft:armor_stand ~ ~ ~</code></td></tr>
+                                <tr><td>Arrow</td><td>minecraft:arrow</td><td>Object</td><td>Projectile shot by bows or dispensers.</td><td><code>/summon minecraft:arrow ~ ~ ~</code></td></tr>
+                                <tr><td>Axolotl</td><td>minecraft:axolotl</td><td>Passive</td><td>Aquatic mob that attacks other aquatic mobs.</td><td><code>/summon minecraft:axolotl ~ ~ ~</code></td></tr>
+                                <tr><td>Bat</td><td>minecraft:bat</td><td>Passive</td><td>Flying mob that hangs upside down.</td><td><code>/summon minecraft:bat ~ ~ ~</code></td></tr>
+                                <tr><td>Bee</td><td>minecraft:bee</td><td>Neutral</td><td>Pollenates crops; attacks if provoked.</td><td><code>/summon minecraft:bee ~ ~ ~</code></td></tr>
+                                <tr><td>Blaze</td><td>minecraft:blaze</td><td>Hostile</td><td>Nether mob that shoots fireballs.</td><td><code>/summon minecraft:blaze ~ ~ ~</code></td></tr>
+                                <tr><td>Boat</td><td>minecraft:boat</td><td>Object</td><td>Rideable water vehicle.</td><td><code>/summon minecraft:boat ~ ~ ~</code></td></tr>
+                                <tr><td>Bogged</td><td>minecraft:bogged</td><td>Hostile</td><td>Swamp skeleton that shoots poisoned arrows.</td><td><code>/summon minecraft:bogged ~ ~ ~</code></td></tr>
+                                <tr><td>Breeze</td><td>minecraft:breeze</td><td>Hostile</td><td>Trial chambers mob that uses wind charges.</td><td><code>/summon minecraft:breeze ~ ~ ~</code></td></tr>
+                                <tr><td>Camel</td><td>minecraft:camel</td><td>Passive</td><td>Rideable desert mob for two players.</td><td><code>/summon minecraft:camel ~ ~ ~</code></td></tr>
+                                <tr><td>Cat</td><td>minecraft:cat</td><td>Passive</td><td>Tamed from strays; repels creepers.</td><td><code>/summon minecraft:cat ~ ~ ~</code></td></tr>
+                                <tr><td>Cave Spider</td><td>minecraft:cave_spider</td><td>Hostile</td><td>Small spider that poisons players.</td><td><code>/summon minecraft:cave_spider ~ ~ ~</code></td></tr>
+                                <tr><td>Chicken</td><td>minecraft:chicken</td><td>Passive</td><td>Farm animal that lays eggs.</td><td><code>/summon minecraft:chicken ~ ~ ~</code></td></tr>
+                                <tr><td>Cod</td><td>minecraft:cod</td><td>Passive</td><td>Common ocean fish.</td><td><code>/summon minecraft:cod ~ ~ ~</code></td></tr>
+                                <tr><td>Cow</td><td>minecraft:cow</td><td>Passive</td><td>Farm animal that drops beef and leather.</td><td><code>/summon minecraft:cow ~ ~ ~</code></td></tr>
+                                <tr><td>Creeper</td><td>minecraft:creeper</td><td>Hostile</td><td>Explosive mob that sneaks up and detonates.</td><td><code>/summon minecraft:creeper ~ ~ ~</code></td></tr>
+                                <tr><td>Dolphin</td><td>minecraft:dolphin</td><td>Neutral</td><td>Ocean mob that leads to treasure.</td><td><code>/summon minecraft:dolphin ~ ~ ~</code></td></tr>
+                                <tr><td>Donkey</td><td>minecraft:donkey</td><td>Passive</td><td>Rideable mob with chest storage.</td><td><code>/summon minecraft:donkey ~ ~ ~</code></td></tr>
+                                <tr><td>Dragon Fireball</td><td>minecraft:dragon_fireball</td><td>Object</td><td>Explosive projectile from Ender Dragon.</td><td><code>/summon minecraft:dragon_fireball ~ ~ ~</code></td></tr>
+                                <tr><td>Drowned</td><td>minecraft:drowned</td><td>Hostile</td><td>Underwater zombie that may hold tridents.</td><td><code>/summon minecraft:drowned ~ ~ ~</code></td></tr>
+                                <tr><td>Elder Guardian</td><td>minecraft:elder_guardian</td><td>Hostile</td><td>Ocean monument boss that inflicts Mining Fatigue.</td><td><code>/summon minecraft:elder_guardian ~ ~ ~</code></td></tr>
+                                <tr><td>End Crystal</td><td>minecraft:end_crystal</td><td>Object</td><td>Explosive crystal that heals the Ender Dragon.</td><td><code>/summon minecraft:end_crystal ~ ~ ~</code></td></tr>
+                                <tr><td>Ender Dragon</td><td>minecraft:ender_dragon</td><td>Hostile (Boss)</td><td>End dimension boss that destroys blocks.</td><td><code>/summon minecraft:ender_dragon ~ ~ ~</code></td></tr>
+                                <tr><td>Enderman</td><td>minecraft:enderman</td><td>Neutral</td><td>Teleports and attacks if looked at.</td><td><code>/summon minecraft:enderman ~ ~ ~</code></td></tr>
+                                <tr><td>Endermite</td><td>minecraft:endermite</td><td>Hostile</td><td>Small mob spawned by ender pearls.</td><td><code>/summon minecraft:endermite ~ ~ ~</code></td></tr>
+                                <tr><td>Evoker</td><td>minecraft:evoker</td><td>Hostile</td><td>Illager that summons fangs and vexes.</td><td><code>/summon minecraft:evoker ~ ~ ~</code></td></tr>
+                                <tr><td>Evoker Fangs</td><td>minecraft:evoker_fangs</td><td>Object</td><td>Attacking spikes summoned by evokers.</td><td><code>/summon minecraft:evoker_fangs ~ ~ ~</code></td></tr>
+                                <tr><td>Experience Orb</td><td>minecraft:experience_orb</td><td>Object</td><td>Drops XP points when collected.</td><td><code>/summon minecraft:experience_orb ~ ~ ~</code></td></tr>
+                                <tr><td>Eye of Ender</td><td>minecraft:eye_of_ender</td><td>Object</td><td>Guides to strongholds when thrown.</td><td><code>/summon minecraft:eye_of_ender ~ ~ ~</code></td></tr>
+                                <tr><td>Falling Block</td><td>minecraft:falling_block</td><td>Object</td><td>Falling block like sand or gravel.</td><td><code>/summon minecraft:falling_block ~ ~ ~ {BlockState:{Name:"minecraft:sand"}}</code></td></tr>
+                                <tr><td>Fireball</td><td>minecraft:fireball</td><td>Object</td><td>Explosive projectile shot by ghasts.</td><td><code>/summon minecraft:fireball ~ ~ ~</code></td></tr>
+                                <tr><td>Firework Rocket</td><td>minecraft:firework_rocket</td><td>Object</td><td>Creates visual effects when launched.</td><td><code>/summon minecraft:firework_rocket ~ ~ ~</code></td></tr>
+                                <tr><td>Fishing Bobber</td><td>minecraft:fishing_bobber</td><td>Object</td><td>Used for fishing; attracts fish.</td><td><code>/summon minecraft:fishing_bobber ~ ~ ~</code></td></tr>
+                                <tr><td>Fox</td><td>minecraft:fox</td><td>Passive</td><td>Forest mob that carries items in mouth.</td><td><code>/summon minecraft:fox ~ ~ ~</code></td></tr>
+                                <tr><td>Frog</td><td>minecraft:frog</td><td>Passive</td><td>Swamp mob that eats small slimes.</td><td><code>/summon minecraft:frog ~ ~ ~</code></td></tr>
+                                <tr><td>Ghast</td><td>minecraft:ghast</td><td>Hostile</td><td>Nether mob that shoots fireballs.</td><td><code>/summon minecraft:ghast ~ ~ ~</code></td></tr>
+                                <tr><td>Glow Squid</td><td>minecraft:glow_squid</td><td>Passive</td><td>Underwater mob that emits glow ink.</td><td><code>/summon minecraft:glow_squid ~ ~ ~</code></td></tr>
+                                <tr><td>Goat</td><td>minecraft:goat</td><td>Neutral</td><td>Mountain mob that rams entities.</td><td><code>/summon minecraft:goat ~ ~ ~</code></td></tr>
+                                <tr><td>Guardian</td><td>minecraft:guardian</td><td>Hostile</td><td>Ocean mob that shoots lasers.</td><td><code>/summon minecraft:guardian ~ ~ ~</code></td></tr>
+                                <tr><td>Hoglin</td><td>minecraft:hoglin</td><td>Hostile</td><td>Nether mob that attacks players.</td><td><code>/summon minecraft:hoglin ~ ~ ~</code></td></tr>
+                                <tr><td>Horse</td><td>minecraft:horse</td><td>Passive</td><td>Rideable mob with variable stats.</td><td><code>/summon minecraft:horse ~ ~ ~</code></td></tr>
+                                <tr><td>Husk</td><td>minecraft:husk</td><td>Hostile</td><td>Desert zombie that inflicts Hunger.</td><td><code>/summon minecraft:husk ~ ~ ~</code></td></tr>
+                                <tr><td>Iron Golem</td><td>minecraft:iron_golem</td><td>Neutral</td><td>Protects villagers; built by players.</td><td><code>/summon minecraft:iron_golem ~ ~ ~</code></td></tr>
+                                <tr><td>Item</td><td>minecraft:item</td><td>Object</td><td>Dropped item entity that can be picked up.</td><td><code>/summon minecraft:item ~ ~ ~ {Item:{id:"minecraft:diamond",Count:1}}</code></td></tr>
+                                <tr><td>Leash Knot</td><td>minecraft:leash_knot</td><td>Object</td><td>Entity for tethering mobs to fences.</td><td><code>/summon minecraft:leash_knot ~ ~ ~</code></td></tr>
+                                <tr><td>Lightning Bolt</td><td>minecraft:lightning_bolt</td><td>Object</td><td>Causes lightning strike and fire.</td><td><code>/summon minecraft:lightning_bolt ~ ~ ~</code></td></tr>
+                                <tr><td>Llama</td><td>minecraft:llama</td><td>Neutral</td><td>Caravan mob with chest storage.</td><td><code>/summon minecraft:llama ~ ~ ~</code></td></tr>
+                                <tr><td>Magma Cube</td><td>minecraft:magma_cube</td><td>Hostile</td><td>Nether mob that splits when killed.</td><td><code>/summon minecraft:magma_cube ~ ~ ~</code></td></tr>
+                                <tr><td>Marker</td><td>minecraft:marker</td><td>Object</td><td>Invisible entity for data storage.</td><td><code>/summon minecraft:marker ~ ~ ~</code></td></tr>
+                                <tr><td>Minecart</td><td>minecraft:minecart</td><td>Object</td><td>Rideable vehicle on rails.</td><td><code>/summon minecraft:minecart ~ ~ ~</code></td></tr>
+                                <tr><td>Mooshroom</td><td>minecraft:mooshroom</td><td>Passive</td><td>Mushroom cow that yields stew.</td><td><code>/summon minecraft:mooshroom ~ ~ ~</code></td></tr>
+                                <tr><td>Mule</td><td>minecraft:mule</td><td>Passive</td><td>Rideable mob with chest storage.</td><td><code>/summon minecraft:mule ~ ~ ~</code></td></tr>
+                                <tr><td>Ocelot</td><td>minecraft:ocelot</td><td>Passive</td><td>Jungle mob that repels creepers.</td><td><code>/summon minecraft:ocelot ~ ~ ~</code></td></tr>
+                                <tr><td>Painting</td><td>minecraft:painting</td><td>Object</td><td>Decorative entity with random art.</td><td><code>/summon minecraft:painting ~ ~ ~</code></td></tr>
+                                <tr><td>Panda</td><td>minecraft:panda</td><td>Passive</td><td>Bamboo-eating mob with personalities.</td><td><code>/summon minecraft:panda ~ ~ ~</code></td></tr>
+                                <tr><td>Parrot</td><td>minecraft:parrot</td><td>Passive</td><td>Tameable mob that mimics sounds.</td><td><code>/summon minecraft:parrot ~ ~ ~</code></td></tr>
+                                <tr><td>Phantom</td><td>minecraft:phantom</td><td>Hostile</td><td>Flying mob that spawns after no sleep.</td><td><code>/summon minecraft:phantom ~ ~ ~</code></td></tr>
+                                <tr><td>Pig</td><td>minecraft:pig</td><td>Passive</td><td>Farm animal that drops porkchops.</td><td><code>/summon minecraft:pig ~ ~ ~</code></td></tr>
+                                <tr><td>Piglin</td><td>minecraft:piglin</td><td>Neutral</td><td>Nether mob that barters with gold.</td><td><code>/summon minecraft:piglin ~ ~ ~</code></td></tr>
+                                <tr><td>Piglin Brute</td><td>minecraft:piglin_brute</td><td>Hostile</td><td>Aggressive Nether mob that attacks on sight.</td><td><code>/summon minecraft:piglin_brute ~ ~ ~</code></td></tr>
+                                <tr><td>Pillager</td><td>minecraft:pillager</td><td>Hostile</td><td>Illager that raids with crossbows.</td><td><code>/summon minecraft:pillager ~ ~ ~</code></td></tr>
+                                <tr><td>Polar Bear</td><td>minecraft:polar_bear</td><td>Neutral</td><td>Snowy biome mob that attacks if provoked.</td><td><code>/summon minecraft:polar_bear ~ ~ ~</code></td></tr>
+                                <tr><td>Pufferfish</td><td>minecraft:pufferfish</td><td>Passive</td><td>Ocean mob that poisons attackers.</td><td><code>/summon minecraft:pufferfish ~ ~ ~</code></td></tr>
+                                <tr><td>Rabbit</td><td>minecraft:rabbit</td><td>Passive</td><td>Small mob that drops rabbit hide.</td><td><code>/summon minecraft:rabbit ~ ~ ~</code></td></tr>
+                                <tr><td>Ravager</td><td>minecraft:ravager</td><td>Hostile</td><td>Large illager mount in raids.</td><td><code>/summon minecraft:ravager ~ ~ ~</code></td></tr>
+                                <tr><td>Salmon</td><td>minecraft:salmon</td><td>Passive</td><td>Ocean fish that drops salmon.</td><td><code>/summon minecraft:salmon ~ ~ ~</code></td></tr>
+                                <tr><td>Sheep</td><td>minecraft:sheep</td><td>Passive</td><td>Farm animal that drops wool and mutton.</td><td><code>/summon minecraft:sheep ~ ~ ~</code></td></tr>
+                                <tr><td>Shulker</td><td>minecraft:shulker</td><td>Hostile</td><td>End mob that shoots levitating bullets.</td><td><code>/summon minecraft:shulker ~ ~ ~</code></td></tr>
+                                <tr><td>Shulker Bullet</td><td>minecraft:shulker_bullet</td><td>Object</td><td>Projectile that causes levitation.</td><td><code>/summon minecraft:shulker_bullet ~ ~ ~</code></td></tr>
+                                <tr><td>Silverfish</td><td>minecraft:silverfish</td><td>Hostile</td><td>Small mob that spawns in strongholds.</td><td><code>/summon minecraft:silverfish ~ ~ ~</code></td></tr>
+                                <tr><td>Skeleton</td><td>minecraft:skeleton</td><td>Hostile</td><td>Undead archer that shoots arrows.</td><td><code>/summon minecraft:skeleton ~ ~ ~</code></td></tr>
+                                <tr><td>Skeleton Horse</td><td>minecraft:skeleton_horse</td><td>Passive</td><td>Undead horse spawned in storms.</td><td><code>/summon minecraft:skeleton_horse ~ ~ ~</code></td></tr>
+                                <tr><td>Slime</td><td>minecraft:slime</td><td>Hostile</td><td>Swamp mob that splits when killed.</td><td><code>/summon minecraft:slime ~ ~ ~</code></td></tr>
+                                <tr><td>Small Fireball</td><td>minecraft:small_fireball</td><td>Object</td><td>Smaller fireball from blazes.</td><td><code>/summon minecraft:small_fireball ~ ~ ~</code></td></tr>
+                                <tr><td>Sniffer</td><td>minecraft:sniffer</td><td>Passive</td><td>Large mob that digs for seeds.</td><td><code>/summon minecraft:sniffer ~ ~ ~</code></td></tr>
+                                <tr><td>Snow Golem</td><td>minecraft:snow_golem</td><td>Neutral</td><td>Built mob that throws snowballs.</td><td><code>/summon minecraft:snow_golem ~ ~ ~</code></td></tr>
+                                <tr><td>Snowball</td><td>minecraft:snowball</td><td>Object</td><td>Thrown projectile that deals no damage.</td><td><code>/summon minecraft:snowball ~ ~ ~</code></td></tr>
+                                <tr><td>Spider</td><td>minecraft:spider</td><td>Neutral</td><td>Climbs walls; hostile at night.</td><td><code>/summon minecraft:spider ~ ~ ~</code></td></tr>
+                                <tr><td>Squid</td><td>minecraft:squid</td><td>Passive</td><td>Ocean mob that drops ink sacs.</td><td><code>/summon minecraft:squid ~ ~ ~</code></td></tr>
+                                <tr><td>Stray</td><td>minecraft:stray</td><td>Hostile</td><td>Snowy skeleton that shoots slowness arrows.</td><td><code>/summon minecraft:stray ~ ~ ~</code></td></tr>
+                                <tr><td>Strider</td><td>minecraft:strider</td><td>Passive</td><td>Nether mob that walks on lava.</td><td><code>/summon minecraft:strider ~ ~ ~</code></td></tr>
+                                <tr><td>Tadpole</td><td>minecraft:tadpole</td><td>Passive</td><td>Baby frog that grows in swamps.</td><td><code>/summon minecraft:tadpole ~ ~ ~</code></td></tr>
+                                <tr><td>Thrown Egg</td><td>minecraft:egg</td><td>Object</td><td>Thrown egg that may spawn chickens.</td><td><code>/summon minecraft:egg ~ ~ ~</code></td></tr>
+                                <tr><td>Thrown Ender Pearl</td><td>minecraft:ender_pearl</td><td>Object</td><td>Teleports players when thrown.</td><td><code>/summon minecraft:ender_pearl ~ ~ ~</code></td></tr>
+                                <tr><td>Thrown Potion</td><td>minecraft:potion</td><td>Object</td><td>Applies potion effects on impact.</td><td><code>/summon minecraft:potion ~ ~ ~ {Potion:"minecraft:slowness"}</code></td></tr>
+                                <tr><td>Tipped Arrow</td><td>minecraft:tipped_arrow</td><td>Object</td><td>Arrow with potion effects.</td><td><code>/summon minecraft:tipped_arrow ~ ~ ~ {Potion:"minecraft:poison"}</code></td></tr>
+                                <tr><td>Trader Llama</td><td>minecraft:trader_llama</td><td>Neutral</td><td>Caravan mob for wandering traders.</td><td><code>/summon minecraft:trader_llama ~ ~ ~</code></td></tr>
+                                <tr><td>Trident</td><td>minecraft:trident</td><td>Object</td><td>Thrown weapon that returns with Loyalty.</td><td><code>/summon minecraft:trident ~ ~ ~</code></td></tr>
+                                <tr><td>Tropical Fish</td><td>minecraft:tropical_fish</td><td>Passive</td><td>Colorful ocean fish.</td><td><code>/summon minecraft:tropical_fish ~ ~ ~</code></td></tr>
+                                <tr><td>Turtle</td><td>minecraft:turtle</td><td>Passive</td><td>Beach mob that lays eggs.</td><td><code>/summon minecraft:turtle ~ ~ ~</code></td></tr>
+                                <tr><td>Vex</td><td>minecraft:vex</td><td>Hostile</td><td>Small flying mob summoned by evokers.</td><td><code>/summon minecraft:vex ~ ~ ~</code></td></tr>
+                                <tr><td>Villager</td><td>minecraft:villager</td><td>Passive</td><td>Trades items and lives in villages.</td><td><code>/summon minecraft:villager ~ ~ ~</code></td></tr>
+                                <tr><td>Vindicator</td><td>minecraft:vindicator</td><td>Hostile</td><td>Illager that wields an axe.</td><td><code>/summon minecraft:vindicator ~ ~ ~</code></td></tr>
+                                <tr><td>Wandering Trader</td><td>minecraft:wandering_trader</td><td>Passive</td><td>Spawns with llamas to trade items.</td><td><code>/summon minecraft:wandering_trader ~ ~ ~</code></td></tr>
+                                <tr><td>Warden</td><td>minecraft:warden</td><td>Hostile</td><td>Deep dark mob with high damage.</td><td><code>/summon minecraft:warden ~ ~ ~</code></td></tr>
+                                <tr><td>Witch</td><td>minecraft:witch</td><td>Hostile</td><td>Throws potions and spawns in swamps.</td><td><code>/summon minecraft:witch ~ ~ ~</code></td></tr>
+                                <tr><td>Wither</td><td>minecraft:wither</td><td>Hostile (Boss)</td><td>Boss mob that shoots explosive skulls.</td><td><code>/summon minecraft:wither ~ ~ ~</code></td></tr>
+                                <tr><td>Wither Skeleton</td><td>minecraft:wither_skeleton</td><td>Hostile</td><td>Nether mob that inflicts Wither effect.</td><td><code>/summon minecraft:wither_skeleton ~ ~ ~</code></td></tr>
+                                <tr><td>Wither Skull</td><td>minecraft:wither_skull</td><td>Object</td><td>Explosive projectile from Wither.</td><td><code>/summon minecraft:wither_skull ~ ~ ~</code></td></tr>
+                                <tr><td>Wolf</td><td>minecraft:wolf</td><td>Neutral</td><td>Tameable mob that attacks enemies.</td><td><code>/summon minecraft:wolf ~ ~ ~</code></td></tr>
+                                <tr><td>Zoglin</td><td>minecraft:zoglin</td><td>Hostile</td><td>Zombified hoglin that attacks everything.</td><td><code>/summon minecraft:zoglin ~ ~ ~</code></td></tr>
+                                <tr><td>Zombie</td><td>minecraft:zombie</td><td>Hostile</td><td>Undead mob that attacks players and villagers.</td><td><code>/summon minecraft:zombie ~ ~ ~</code></td></tr>
+                                <tr><td>Zombie Villager</td><td>minecraft:zombie_villager</td><td>Hostile</td><td>Zombified villager that can be cured.</td><td><code>/summon minecraft:zombie_villager ~ ~ ~</code></td></tr>
+                                <tr><td>Zombified Piglin</td><td>minecraft:zombified_piglin</td><td>Neutral</td><td>Nether mob that attacks if provoked.</td><td><code>/summon minecraft:zombified_piglin ~ ~ ~</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>team</td>
+                <td>/team (add|remove|modify|join|leave|list) &lt;team&gt; [parameters]</td>
+                <td>Multiplayer</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Manages teams for players or entities.</p>
+                        <p><strong>Use Case:</strong> Organize players for PvP or events.</p>
+                        <p><strong>Example:</strong> <code>/team add Red {"text":"Red Team"}</code></p>
+                        <p><strong>Notes:</strong> Java Edition only. Supports team properties like color.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>teleport</td>
+                <td>/teleport &lt;targets&gt; &lt;destination&gt;</td>
+                <td>Entity</td>
+                <td><span class="toggle-btn" onclick="toggleDetails(this)">Show Details</span>
+                    <div class="details">
+                        <p><strong>Description:</strong> Teleports entities to a location or entity.</p>
+                        <p><strong>Use Case:</strong> Move players or mobs instantly.</p>
+                        <p><strong>Example:</strong> <code>/teleport @p 100 64 100</code></p>
+                        <p><strong>Notes:</strong> Alias: <code>/tp</code>.</p>
                     </div>
                 </td>
             </tr>
@@ -326,7 +537,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Sets the world’s time.</p>
                         <p><strong>Use Case:</strong> Change to day, night, or specific time.</p>
-                        <p><strong>Example:</strong> <code>/time set day</code> sets daytime (1000 ticks).</p>
+                        <p><strong>Example:</strong> <code>/time set day</code></p>
                         <p><strong>Notes:</strong> Values: day (1000), night (13000), or numeric ticks.</p>
                     </div>
                 </td>
@@ -339,7 +550,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Changes the weather.</p>
                         <p><strong>Use Case:</strong> Set clear skies or storms.</p>
-                        <p><strong>Example:</strong> <code>/weather clear 600</code> sets clear weather for 600 seconds.</p>
+                        <p><strong>Example:</strong> <code>/weather clear 600</code></p>
                         <p><strong>Notes:</strong> Thunder includes rain and lightning.</p>
                     </div>
                 </td>
@@ -352,7 +563,7 @@
                     <div class="details">
                         <p><strong>Description:</strong> Adds or sets experience points/levels.</p>
                         <p><strong>Use Case:</strong> Grant XP for enchanting or leveling.</p>
-                        <p><strong>Example:</strong> <code>/xp add @p 100 points</code> adds 100 XP points.</p>
+                        <p><strong>Example:</strong> <code>/xp add @p 100 points</code></p>
                         <p><strong>Notes:</strong> Use <code>levels</code> for level-based XP.</p>
                     </div>
                 </td>
